@@ -1,0 +1,69 @@
+.gauge-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.gauge-container {
+  position: relative;
+  width: 220px;
+  height: 130px;
+}
+
+.gauge-svg { overflow: visible; }
+
+.gauge-center {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding-bottom: 0.2rem;
+  white-space: nowrap;
+}
+
+.gauge-score {
+  font-family: 'Inter', sans-serif;
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1;
+  display: flex;
+  align-items: baseline;
+  letter-spacing: -0.05em;
+  /* gradient applied inline via style */
+  transition: all 0.5s ease;
+  font-variant-numeric: tabular-nums;
+}
+
+.gauge-score.gradient-text {
+  background: linear-gradient(135deg, var(--accent), var(--indigo));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gauge-pct {
+  font-size: 1.15rem;
+  font-weight: 600;
+  margin-left: 1px;
+}
+
+.gauge-label {
+  font-size: 0.72rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.07em;
+  opacity: 0.8;
+  transition: color 0.5s ease;
+}
+
+.gauge-caption {
+  font-size: 0.7rem;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  font-weight: 500;
+}

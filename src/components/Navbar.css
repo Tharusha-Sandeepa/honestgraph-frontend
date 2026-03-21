@@ -1,0 +1,185 @@
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 101;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 2.25rem;
+  height: 68px;
+  background: rgba(8,8,15,0.55);
+  backdrop-filter: blur(22px) saturate(160%);
+  -webkit-backdrop-filter: blur(22px) saturate(160%);
+  border-bottom: 1px solid rgba(255,255,255,0.05);
+  /* framer-motion handles transform; CSS transition handles bg/shadow */
+  transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+/* Elevated state once page is scrolled */
+.navbar.navbar-scrolled {
+  background: rgba(8,8,15,0.82);
+  border-bottom-color: rgba(255,255,255,0.09);
+  box-shadow: 0 4px 28px rgba(0,0,0,0.35);
+}
+
+[data-theme="light"] .navbar {
+  background: rgba(245,248,253,0.70);
+  border-bottom-color: rgba(0,0,0,0.06);
+}
+
+[data-theme="light"] .navbar.navbar-scrolled {
+  background: rgba(245,248,253,0.94);
+  border-bottom-color: rgba(0,0,0,0.10);
+  box-shadow: 0 4px 24px rgba(0,0,0,0.09);
+}
+
+
+.navbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  text-decoration: none;
+}
+
+.navbar-logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent) 0%, var(--indigo) 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 14px var(--accent-glow);
+  flex-shrink: 0;
+  transition: box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+.navbar-brand:hover .navbar-logo {
+  box-shadow: 0 0 24px var(--accent-glow);
+  transform: scale(1.06);
+}
+
+.navbar-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--text-primary);
+}
+
+.navbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Theme toggle */
+.theme-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  transition: all 0.25s ease;
+}
+
+.theme-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+  transform: rotate(22deg) scale(1.08);
+  box-shadow: 0 0 12px var(--accent-glow);
+}
+
+[data-theme="light"] .theme-toggle {
+  background: #fff;
+  border-color: rgba(0,0,0,0.10);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .theme-toggle:hover {
+  border-color: var(--accent);
+  background: var(--accent-dark);
+  color: var(--accent);
+}
+
+/* User section */
+.navbar-user {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.user-avatar {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 2px solid var(--accent);
+  object-fit: cover;
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.user-avatar-fallback {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent), var(--indigo));
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 700;
+  font-size: 0.8rem;
+  border: 2px solid var(--accent);
+  box-shadow: 0 0 8px var(--accent-glow);
+}
+
+.user-name {
+  font-size: 0.855rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  letter-spacing: -0.01em;
+}
+
+.signout-btn {
+  padding: 0.34rem 0.8rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  color: var(--text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  transition: all 0.22s ease;
+}
+
+.signout-btn:hover {
+  border-color: rgba(239,68,68,0.40);
+  color: var(--danger);
+  background: rgba(239,68,68,0.07);
+}
+
+[data-theme="light"] .signout-btn {
+  background: #fff;
+  border-color: rgba(0,0,0,0.10);
+  color: var(--text-secondary);
+}
+
+[data-theme="light"] .signout-btn:hover {
+  border-color: rgba(220,38,38,0.35);
+  color: var(--danger);
+  background: rgba(220,38,38,0.05);
+}
+
+@media (max-width: 580px) {
+  .navbar { padding: 0 1rem; }
+  .user-name { display: none; }
+  .navbar-name { font-size: 0.9rem; }
+}

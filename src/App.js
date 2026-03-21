@@ -1,104 +1,73 @@
-import React, { useState } from "react";
-import UploadForm from "./components/UploadForm";
-import ResultPanel from "./components/ResultPanel";
-import DetectionOverlay from "./components/DetectionOverlay";
-
-import "./App.css";
+import React, { useState, useEffect } from "react";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
+import { AnimatePresence } from "framer-motion";
+import { AuthProvider } from "./context/AuthContext";
+import ProtectedRoute from "./components/ProtectedRoute";
+import LoginPage from "./pages/LoginPage";
+import DashboardPage from "./pages/DashboardPage";
+import ResultsPage from "./pages/ResultsPage";
 
 function App() {
-  const [result, setResult] = useState(null);
-  const [imagePreview, setImagePreview] = useState(null);
-  const [isAnalyzing, setIsAnalyzing] = useState(false);
+  const [theme, setTheme] = useState(() => localStorage.getItem("hg-theme") || "dark");
+  const [resultData, setResultData] = useState(null);
 
-  const handleResult = (data) => {
-    setResult(data);
-    setIsAnalyzing(false);
-  };
+  useEffect(() => {
+    document.documentElement.setAttribute("data-theme", theme);
+    localStorage.setItem("hg-theme", theme);
+  }, [theme]);
 
-  const handleAnalysisStart = () => {
-    setIsAnalyzing(true);
-  };
+  useEffect(() => {
+    const bg = `${process.env.PUBLIC_URL}/dashboard-bg.png`;
+    document.body.style.backgroundImage = `url(${bg})`;
+    document.body.style.backgroundSize = "cover";
+    document.body.style.backgroundPosition = "center";
+    document.body.style.backgroundRepeat = "no-repeat";
+    document.body.style.backgroundAttachment = "fixed";
+  }, []);
 
-  const handleReset = () => {
-    setResult(null);
-    setImagePreview(null);
-  };
+  const toggleTheme = () => setTheme(t => (t === "dark" ? "light" : "dark"));
+  const handleResult = (data) => setResultData(data);
+  const handleReset = () => setResultData(null);
 
   return (
-    <div className="app">
-      {/* Header */}
-      <header className="header">
-        <div className="header-content">
-          <div className="header-brand">
-            <div className="header-logo">HG</div>
-            <div className="header-text">
-              <h1>HonestGraph</h1>
-              <p>AI-Powered Visual Integrity Auditing System</p>
-            </div>
-          </div>
-          <div className="header-badge">
-            <span className="header-badge-dot"></span>
-            System Ready
-          </div>
-        </div>
-      </header>
+    <AuthProvider>
+      <BrowserRouter>
+        <AnimatePresence mode="wait">
+          <Routes>
+            <Route path="/login" element={<LoginPage />} />
 
-      {/* Main Content */}
-      <main className="main">
-        <div className="main-grid">
-          {/* Upload Section */}
-          <div className="upload-section">
-            <UploadForm
-              onResult={handleResult}
-              setImagePreview={setImagePreview}
-              onAnalysisStart={handleAnalysisStart}
-              onReset={handleReset}
-              isAnalyzing={isAnalyzing}
-            />
-          </div>
-
-          {/* Results Section */}
-          <div className="results-container">
-            {result ? (
-              <>
-                <ResultPanel result={result} />
-                {result.report?.detected_elements && (
-                  <DetectionOverlay
-                    image={imagePreview}
-                    detections={result.report.detected_elements}
+            <Route
+              path="/dashboard"
+              element={
+                <ProtectedRoute>
+                  <DashboardPage
+                    theme={theme}
+                    onToggleTheme={toggleTheme}
+                    onResult={handleResult}
                   />
-          )}
-              </>
-            ) : (
-              <div className="card">
-                <div className="empty-state">
-                  <div className="empty-icon">📊</div>
-                  <h3>No Chart Analyzed Yet</h3>
-                  <p>
-                    Upload a chart image and click "Analyze Chart" to detect potential
-                    visual manipulations and integrity issues.
-                  </p>
-                </div>
-              </div>
-            )}
-          </div>
-        </div>
-      </main>
+                </ProtectedRoute>
+              }
+            />
 
-      {/* Footer */}
-      <footer className="footer">
-        <div className="footer-content">
-          <span className="footer-brand">HonestGraph</span>
-          <div className="footer-info">
-            <span>Final Year Project</span>
-            <span className="footer-divider"></span>
-            <span>IIT · University of Westminster</span>
-            <span className="footer-divider"></span>
-            <span>W1954123 | 20221152</span>
-          </div>
-        </div>
-      </footer>
-    </div>
+            <Route
+              path="/results"
+              element={
+                <ProtectedRoute>
+                  <ResultsPage
+                    theme={theme}
+                    onToggleTheme={toggleTheme}
+                    resultData={resultData}
+                    onReset={handleReset}
+                  />
+                </ProtectedRoute>
+              }
+            />
+
+            <Route path="*" element={<Navigate to="/dashboard" replace />} />
+          </Routes>
+        </AnimatePresence>
+      </BrowserRouter>
+    </AuthProvider>
   );
 }
 

@@ -1,0 +1,206 @@
+.manip-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 1.625rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, transform 0.25s ease;
+}
+
+/* Glowing top accent bar */
+.manip-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  height: 2px;
+  border-radius: 2px 2px 0 0;
+  opacity: 0;
+  transition: opacity var(--transition);
+}
+
+.manip-card:hover { transform: translateY(-3px); }
+
+[data-theme="light"] .manip-card {
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+/* ── CONFIRMED ── */
+.manip-confirmed {
+  border-color: rgba(239,68,68,0.28);
+}
+
+.manip-confirmed::before {
+  background: linear-gradient(90deg, transparent, var(--danger), transparent);
+  opacity: 1;
+}
+
+.manip-confirmed:hover {
+  border-color: rgba(239,68,68,0.50);
+  box-shadow: 0 8px 36px rgba(239,68,68,0.14);
+}
+
+[data-theme="light"] .manip-confirmed {
+  border-color: rgba(220,38,38,0.22);
+}
+
+[data-theme="light"] .manip-confirmed:hover {
+  border-color: rgba(220,38,38,0.38);
+  box-shadow: 0 8px 28px rgba(220,38,38,0.10);
+}
+
+/* ── CLEAN ── */
+.manip-clean {
+  border-color: rgba(34,197,94,0.22);
+}
+
+.manip-clean::before {
+  background: linear-gradient(90deg, transparent, rgba(34,197,94,0.7), transparent);
+  opacity: 1;
+}
+
+.manip-clean:hover {
+  border-color: rgba(34,197,94,0.42);
+  box-shadow: 0 8px 36px rgba(34,197,94,0.10);
+}
+
+[data-theme="light"] .manip-clean {
+  border-color: rgba(22,163,74,0.20);
+}
+
+/* ── N/A ── */
+.manip-na {
+  border-color: var(--border);
+  opacity: 0.6;
+}
+
+.manip-na:hover { opacity: 0.9; }
+
+/* ── Header ── */
+.manip-card-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.manip-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--text-primary);
+  margin: 0;
+}
+
+.manip-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.3rem 0.75rem;
+  border-radius: 6px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  white-space: nowrap;
+}
+
+.badge-confirmed {
+  background: rgba(239,68,68,0.12);
+  color: #fca5a5;
+  border: 1px solid rgba(239,68,68,0.28);
+}
+
+.badge-clean {
+  background: rgba(34,197,94,0.12);
+  color: #86efac;
+  border: 1px solid rgba(34,197,94,0.28);
+}
+
+.badge-na {
+  background: rgba(136,153,170,0.08);
+  color: var(--text-muted);
+  border: 1px solid var(--border);
+}
+
+/* Light mode badge overrides for readable text */
+[data-theme="light"] .badge-confirmed {
+  background: rgba(220,38,38,0.10);
+  color: #dc2626;
+  border-color: rgba(220,38,38,0.22);
+}
+
+[data-theme="light"] .badge-clean {
+  background: rgba(22,163,74,0.10);
+  color: #16a34a;
+  border-color: rgba(22,163,74,0.22);
+}
+
+[data-theme="light"] .badge-na {
+  color: var(--text-muted);
+}
+
+/* ── Confidence ── */
+.manip-confidence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.manip-label {
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+}
+
+/* ── Evidence ── */
+.manip-evidence {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.manip-evidence-text {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.82rem;
+  color: #ffffff;
+  background: rgba(255,255,255,0.03);
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  line-height: 1.7;
+  white-space: pre-wrap;
+  word-break: break-word;
+}
+
+[data-theme="light"] .manip-evidence-text {
+  background: rgba(0,0,0,0.025);
+  border-color: rgba(0,0,0,0.09);
+  color: #2d3748;
+}
+
+/* ── Explanation ── */
+.manip-explanation { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.manip-explanation-text {
+  font-size: 0.92rem;
+  color: #ffffff;
+  line-height: 1.7;
+}
+
+[data-theme="light"] .manip-explanation-text {
+  color: #2d3748;
+}
+
+/* ── Confidence Percentage ── */
+.manip-confidence-percentage {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--accent);
+  text-align: center;
+  margin-top: 0.25rem;
+}
