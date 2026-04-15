@@ -317,6 +317,74 @@
   justify-content: center;
 }
 
+/* ── Explanation Section ────────────────────────────────────── */
+.explanation-section {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.05) 0%, rgba(245, 158, 11, 0.05) 100%);
+  border-color: rgba(239, 68, 68, 0.2);
+}
+
+[data-theme="light"] .explanation-section {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.04) 0%, rgba(245, 158, 11, 0.04) 100%);
+  border-color: rgba(239, 68, 68, 0.22);
+}
+
+.explanations-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.explanation-item {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 1.5rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.875rem;
+  transition: border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.explanation-item:hover {
+  border-color: rgba(239, 68, 68, 0.35);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(239, 68, 68, 0.12);
+}
+
+[data-theme="light"] .explanation-item:hover {
+  border-color: rgba(220, 38, 38, 0.35);
+  box-shadow: 0 6px 20px rgba(220, 38, 38, 0.08);
+}
+
+.explanation-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.02em;
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.explanation-title::before {
+  content: '▸';
+  color: var(--danger);
+  font-size: 1.1rem;
+}
+
+.explanation-content {
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  line-height: 1.75;
+  margin: 0;
+  font-weight: 500;
+}
+
+[data-theme="light"] .explanation-content {
+  color: #2d3748;
+}
+
 /* ── Summary Section ────────────────────────────────────────── */
 .analysis-summary {
   display: flex;
@@ -371,10 +439,15 @@
 }
 
 .summary-icon {
-  font-size: 1.35rem;
+  font-size: 1.5rem;
+  width: 1.5rem;
+  height: 1.5rem;
   line-height: 1;
   flex-shrink: 0;
   margin-top: 0.1rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
 }
 
 .summary-details {
@@ -401,6 +474,22 @@
 
 [data-theme="light"] .summary-status {
   color: #4b5563;
+}
+
+.summary-explanation {
+  font-size: 0.84rem;
+  color: var(--text-primary);
+  line-height: 1.65;
+  font-weight: 500;
+  margin-top: 0.5rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--border);
+  font-style: italic;
+}
+
+[data-theme="light"] .summary-explanation {
+  color: #1a202c;
+  border-top-color: rgba(0, 0, 0, 0.08);
 }
 
 .manipulation-grid {

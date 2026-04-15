@@ -1,6 +1,14 @@
 import React from "react";
 import { useNavigate } from "react-router-dom";
 import { motion } from "framer-motion";
+import {
+  HiCpuChip,
+  HiCog6Tooth,
+  HiDocumentText,
+  HiChartBar,
+  HiCheckCircle,
+  HiMinusCircle
+} from "react-icons/hi2";
 import Navbar from "../components/Navbar";
 import IntegrityGauge from "../components/IntegrityGauge";
 import ManipulationCard from "../components/ManipulationCard";
@@ -107,10 +115,10 @@ export default function ResultsPage({ theme, onToggleTheme, resultData, onReset 
         <motion.section className="results-section" {...fadeUp(0.32)}>
           <h2 className="section-title">Manipulation Analysis</h2>
 
-          {/* CNN Analysis Section */}
+          {/* CNN Analysis */}
           <div className="analysis-subsection">
             <h3 className="subsection-title">
-              <span className="subsection-icon">🧠</span>
+              <HiCpuChip className="subsection-icon" />
               CNN Deep Learning Analysis
             </h3>
             <div className="manipulation-grid">
@@ -125,10 +133,10 @@ export default function ResultsPage({ theme, onToggleTheme, resultData, onReset 
             </div>
           </div>
 
-          {/* Rule Engine Analysis Section */}
+          {/* Rule Engine Analysis */}
           <div className="analysis-subsection">
             <h3 className="subsection-title">
-              <span className="subsection-icon">⚙️</span>
+              <HiCog6Tooth className="subsection-icon" />
               Rule Engine Analysis
             </h3>
             <div className="manipulation-grid">
@@ -143,40 +151,75 @@ export default function ResultsPage({ theme, onToggleTheme, resultData, onReset 
             </div>
           </div>
 
+          {/* Detected Manipulations Explanation */}
+          {sorted.filter(m => m.explanation && m.confirmed).length > 0 && (
+            <div className="analysis-subsection explanation-section">
+              <h3 className="subsection-title">
+                <HiDocumentText className="subsection-icon" />
+                Detected Manipulations Explanation
+              </h3>
+              <div className="explanations-list">
+                {sorted.filter(m => m.explanation && m.confirmed).map((m) => (
+                  <div key={`explanation-${m.class_name}`} className="explanation-item">
+                    <h4 className="explanation-title">{m.display_name}</h4>
+                    <p className="explanation-content">{m.explanation}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+
           {/* Summary Section */}
           <div className="analysis-summary">
             <h3 className="subsection-title">
-              <span className="subsection-icon">📊</span>
+              <HiChartBar className="subsection-icon" />
               Analysis Summary
             </h3>
             <div className="summary-content">
               <div className="summary-grid">
                 {sorted.map((m) => {
-                  const cnnDetected = m.cnn_confirmed || m.confirmed;
+                  // Use explicit fields from backend
+                  const cnnDetected = m.cnn_confirmed || false;
                   const ruleDetected = m.rule_confirmed || false;
 
-                  let icon = "⚪";
+                  // Check if this manipulation is even applicable
+                  const isApplicable = (m.cnn_probability ?? m.probability ?? 0) > 0;
+
+                  let IconComponent = HiMinusCircle;
+                  let iconColor = "var(--text-muted)";
                   let statusText = "";
-                  if (cnnDetected && ruleDetected) {
-                    icon = "✅";
+
+                  if (!isApplicable) {
+                    IconComponent = HiMinusCircle;
+                    iconColor = "var(--text-muted)";
+                    statusText = "Not applicable to this chart type";
+                  } else if (cnnDetected && ruleDetected) {
+                    IconComponent = HiCheckCircle;
+                    iconColor = "var(--accent)";
                     statusText = "Both systems detected";
                   } else if (cnnDetected && !ruleDetected) {
-                    icon = "🧠";
+                    IconComponent = HiCpuChip;
+                    iconColor = "var(--indigo)";
                     statusText = "CNN detected only";
                   } else if (!cnnDetected && ruleDetected) {
-                    icon = "⚙️";
+                    IconComponent = HiCog6Tooth;
+                    iconColor = "var(--indigo)";
                     statusText = "Rule Engine detected only";
                   } else {
-                    icon = "✓";
+                    IconComponent = HiCheckCircle;
+                    iconColor = "var(--accent)";
                     statusText = "Not detected by either system";
                   }
 
                   return (
                     <div key={`summary-${m.class_name}`} className="summary-bullet">
-                      <span className="summary-icon">{icon}</span>
+                      <IconComponent className="summary-icon" style={{ color: iconColor }} />
                       <div className="summary-details">
                         <span className="summary-name">{m.display_name}</span>
                         <span className="summary-status">{statusText}</span>
+                        {m.summary && (
+                          <span className="summary-explanation">{m.summary}</span>
+                        )}
                       </div>
                     </div>
                   );

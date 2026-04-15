@@ -204,3 +204,38 @@
   text-align: center;
   margin-top: 0.25rem;
 }
+
+.manip-override {
+  border-color: rgba(245,158,11,0.28);
+}
+
+.manip-override::before {
+  background: linear-gradient(90deg, transparent, var(--warning), transparent);
+  opacity: 1;
+}
+
+.manip-override:hover {
+  border-color: rgba(245,158,11,0.50);
+  box-shadow: 0 8px 36px rgba(245,158,11,0.14);
+}
+
+[data-theme="light"] .manip-override {
+  border-color: rgba(217,119,6,0.22);
+}
+
+[data-theme="light"] .manip-override:hover {
+  border-color: rgba(217,119,6,0.38);
+  box-shadow: 0 8px 28px rgba(217,119,6,0.10);
+}
+
+.badge-override {
+  background: rgba(245,158,11,0.12);
+  color: #fbbf24;
+  border: 1px solid rgba(245,158,11,0.28);
+}
+
+[data-theme="light"] .badge-override {
+  background: rgba(217,119,6,0.10);
+  color: #d97706;
+  border-color: rgba(217,119,6,0.22);
+}
